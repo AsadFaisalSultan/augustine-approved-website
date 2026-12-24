@@ -880,3 +880,14 @@ document.addEventListener('change', event => {
     try { localStorage.setItem('ast-hero', toggle.checked ? 'v2' : 'v1'); } catch {}
   });
 })();
+
+// Settings: header version, remembered on this device.
+(() => {
+  const toggle = document.querySelector('[data-header-version]');
+  if (!toggle) return;
+  toggle.checked = document.documentElement.classList.contains('ast-header-v2');
+  toggle.addEventListener('change', () => {
+    document.documentElement.classList.toggle('ast-header-v2', toggle.checked);
+    try { localStorage.setItem('ast-header', toggle.checked ? 'v2' : 'v1'); } catch {}
+  });
+})();

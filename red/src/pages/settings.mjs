@@ -13,6 +13,12 @@ export function settingsPage(root) {
         <input type="checkbox" role="switch" data-corners aria-label="Use round corners"><i aria-hidden="true"></i>
         <span>${circle}Round</span></label>
     </section>
+    <section class="ast-settings__row" aria-labelledby="header-style-title">
+      <div><h2 id="header-style-title">Header</h2><p>Logo centred or on the left. Desktop only. <a href="${root}index.html">View home page</a></p></div>
+      <label class="ast-corners"><span>Version 1</span>
+        <input type="checkbox" role="switch" data-header-version aria-label="Use header version 2"><i aria-hidden="true"></i>
+        <span>Version 2</span></label>
+    </section>
     <section class="ast-settings__row" aria-labelledby="hero-style-title">
       <div><h2 id="hero-style-title">Home hero</h2><p>Video beside the text, or full width behind it. <a href="${root}index.html">View home page</a></p></div>
       <label class="ast-corners"><span>Version 1</span>

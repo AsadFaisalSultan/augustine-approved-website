@@ -35,8 +35,8 @@ function header(root) {
           </div></div>
         </details>
         <a href="${root}pages/about.html">Our story</a>
-        <a href="${root}pages/results.html">Results</a>
-        <a href="${root}pages/recipes.html">Recipes</a>
+        <a class="ast-nav-v2" href="${root}pages/results.html">Results</a>
+        <a class="ast-nav-v2" href="${root}pages/recipes.html">Recipes</a>
         <a href="${root}pages/blogs.html">Blogs</a>
         <details class="ast-mega" name="store-menu" data-mega><summary>Learn ${icon('down')}</summary>
           <div class="ast-mega__panel"><div class="ast-wrap ast-mega__grid ast-mega__learn">
@@ -111,7 +111,7 @@ export function layout({ root, title, description, body, kind = '' }) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escape(description)}">
   <meta name="theme-color" content="#ffffff">
-  <script>try { if (localStorage.getItem('ast-corners') === 'hexagon') document.documentElement.classList.remove('ast-round'); if (localStorage.getItem('ast-hero') === 'v1') document.documentElement.classList.remove('ast-hero-v2'); } catch {}</script>
+  <script>try { if (localStorage.getItem('ast-corners') === 'hexagon') document.documentElement.classList.remove('ast-round'); if (localStorage.getItem('ast-hero') === 'v1') document.documentElement.classList.remove('ast-hero-v2'); if (localStorage.getItem('ast-header') === 'v2') document.documentElement.classList.add('ast-header-v2'); } catch {}</script>
   <title>${escape(title === 'Home' ? 'Augustine Approved | Wholefood care for dogs' : `${title} | Augustine Approved`)}</title>
   <link rel="icon" href="${root}assets/media/favicon-hexagon.png" type="image/png">
   <link rel="stylesheet" href="${root}assets/css/ast-root.css">
