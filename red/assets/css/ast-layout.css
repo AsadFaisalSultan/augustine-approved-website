@@ -131,7 +131,8 @@
   .ast-announcement a { min-height: 31px; font-size: .69rem; }
 }
 
-.ast-announcement { background:#3f454f; }
+.ast-announcement { background: var(--ast-red); color: var(--ast-white); }
+.ast-announcement a:focus-visible { outline-color: var(--ast-white); }
 .ast-footer { background:var(--ast-dark); }
 .ast-brand { color:var(--ast-dark); font-weight:600; }
 .ast-brand--footer { color:var(--ast-paper); }
