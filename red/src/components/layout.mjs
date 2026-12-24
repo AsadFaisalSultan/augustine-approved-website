@@ -23,8 +23,7 @@ function header(root) {
     <a href="${consultUrl}">Free dog health call with Phivo${icon('arrow')}</a></div>
   <header class="ast-header">
     <div class="ast-header__inner ast-wrap">
-      <div class="ast-header__left">
-      ${openButton('menu', 'Open menu', 'menu')}
+      ${hexLogo(root)}
       <nav class="ast-main-nav" aria-label="Main navigation">
         <details class="ast-mega" name="store-menu" data-mega><summary>Shop the range ${icon('down')}</summary>
           <div class="ast-mega__panel"><div class="ast-wrap ast-mega__grid">
@@ -35,6 +34,8 @@ function header(root) {
           </div></div>
         </details>
         <a href="${root}pages/about.html">Our story</a>
+        <a href="${root}pages/results.html">Results</a>
+        <a href="${root}pages/recipes.html">Recipes</a>
         <a href="${root}pages/blogs.html">Blogs</a>
         <details class="ast-mega" name="store-menu" data-mega><summary>Learn ${icon('down')}</summary>
           <div class="ast-mega__panel"><div class="ast-wrap ast-mega__grid ast-mega__learn">
@@ -44,12 +45,11 @@ function header(root) {
           </div></div>
         </details>
       </nav>
-      </div>
-      ${hexLogo(root)}
       <div class="ast-header__actions"><a class="ast-header__consult" href="${consultUrl}">Book a free call</a>
         ${openButton('search', 'Search', 'search')}
         <a class="ast-icon-button ast-account-link" aria-label="Account" href="${root}pages/account.html">${icon('account')}</a>
         ${openButton('bag', 'Shopping bag', 'bag', '<span class="ast-cart-count" data-cart-count aria-hidden="true">0</span>')}
+        ${openButton('menu', 'Open menu', 'menu')}
       </div>
     </div>
   </header>`;
