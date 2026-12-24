@@ -23,6 +23,7 @@ function header(root) {
     <a href="${consultUrl}">Free dog health call with Phivo${icon('arrow')}</a></div>
   <header class="ast-header">
     <div class="ast-header__inner ast-wrap">
+      ${openButton('menu', 'Open menu', 'menu')}
       ${hexLogo(root)}
       <nav class="ast-main-nav" aria-label="Main navigation">
         <details class="ast-mega" name="store-menu" data-mega><summary>Shop the range ${icon('down')}</summary>
@@ -49,7 +50,6 @@ function header(root) {
         ${openButton('search', 'Search', 'search')}
         <a class="ast-icon-button ast-account-link" aria-label="Account" href="${root}pages/account.html">${icon('account')}</a>
         ${openButton('bag', 'Shopping bag', 'bag', '<span class="ast-cart-count" data-cart-count aria-hidden="true">0</span>')}
-        ${openButton('menu', 'Open menu', 'menu')}
       </div>
     </div>
   </header>`;
