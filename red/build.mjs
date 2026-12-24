@@ -8,6 +8,7 @@ import { home } from './src/home/index.mjs';
 import { layout } from './src/components/layout.mjs';
 import { action, escape, icon } from './src/components/ui.mjs';
 import { collectionPage } from './src/pages/collection.mjs';
+import { settingsPage } from './src/pages/settings.mjs';
 import { productPage } from './src/pages/product.mjs';
 import { aboutPage, articles, editorialIndex, editorialPage, recipes } from './src/pages/editorial.mjs';
 import { guidesPage, standardsPage, subscribePage } from './src/pages/info.mjs';
@@ -34,6 +35,11 @@ products.forEach(product => page(
   product.slug === templateSlug ? 'product' : 'support'
 ));
 
+// Alternative product page layout, kept beside the first for comparison.
+page(`products/${templateSlug}-v2.html`, 'Augustine’s SuperBoost · Version 2', products.find(p => p.slug === templateSlug).description,
+  root => productPage(root, products.find(p => p.slug === templateSlug), products, { v2: true }), 'product');
+
+page('pages/settings.html', 'Settings', 'Preview settings.', settingsPage);
 page('pages/about.html', 'Our story', 'Meet Phivo and his Boxer, Augustine, the dog behind Augustine Approved.', aboutPage);
 page('pages/blogs.html', 'Blogs', 'Feeding notes and everyday care for life with dogs.', root => editorialIndex(root, 'blogs'));
 page('pages/section-testing.html', 'Section testing', 'A private page for trying new sections before they go on the home page.', root => `${crumbs(root, [['Section testing']])}${results(root)}`);

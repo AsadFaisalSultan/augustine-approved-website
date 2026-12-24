@@ -876,7 +876,7 @@ window.AST_STORE = {
       "category": "Everyday care",
       "image": "hero-boxer.jpg",
       "directory": "blogs",
-      "lede": "A few notes to take into your next conversation with your vet."
+      "lede": "A few notes on teeth and gums to take into your next conversation with your vet."
     },
     {
       "title": "Augustine’s SuperFood Original for adults",

@@ -25,7 +25,7 @@ export const articles = [
   },
   {
     slug: 'dog-dental-health', category: 'Everyday care', title: 'Questions to ask about dental care', image: 'hero-boxer.jpg',
-    lede: 'A few notes to take into your next conversation with your vet.',
+    lede: 'A few notes on teeth and gums to take into your next conversation with your vet.',
     source: '/blogs/default-blog/dog-cat-teeth-cleaning-without-anaesthesia',
     content: [
       ['Start with an examination', 'Ask your vet what they can see during a check-up, what would require a closer look, and whether your dog needs treatment or a home-care routine.'],

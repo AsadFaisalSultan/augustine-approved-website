@@ -11,8 +11,8 @@ export function story(root) {
   </section>`;
 }
 export function journalPreview(root, articles) {
-  return `<section class="ast-section ast-wrap"><div class="ast-section__head"><div><p class="ast-eyebrow">Blogs</p><h2>Notes from The Dog Health Guy.</h2></div>${link('Read all blogs', root + 'pages/blogs.html')}</div>
-    <div class="ast-story-grid">${articles.map(article => `<article><a class="ast-story-image" href="${root}blogs/${article.slug}.html" aria-label="${article.title}">${picture(root, article.image, '')}</a>
-    <p class="ast-eyebrow">${article.category}</p><h3><a href="${root}blogs/${article.slug}.html">${article.title}</a></h3><p>${article.lede}</p></article>`).join('')}</div>
+  return `<section class="ast-section ast-wrap"><div class="ast-section__head"><h2>Notes from The Dog Health Guy.</h2>${link('Read all blogs', root + 'pages/blogs.html')}</div>
+    <div class="ast-story-grid ast-story-grid--home">${articles.map(article => `<article><a class="ast-story-image" href="${root}blogs/${article.slug}.html" aria-label="${article.title}">${picture(root, article.image, '')}</a>
+    <h3><a href="${root}blogs/${article.slug}.html">${article.title}</a></h3><p>${article.lede}</p></article>`).join('')}</div>
   </section>`;
 }

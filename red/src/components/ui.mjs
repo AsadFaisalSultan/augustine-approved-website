@@ -26,6 +26,11 @@ const drawings = {
   check: '<path d="m5 12 4 4L19 6"/>',
   box: '<path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5v-9Zm0 0L12 12l8.5-4.5M12 12v9m-4.5-16 9 4.5"/>',
   lock: '<rect x="5.5" y="10" width="13" height="11" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/>',
+  cart: '<path d="M3 4h2.4l2.2 11h10.6l2-8H6.2"/><circle cx="9.5" cy="19.3" r="1.4"/><circle cx="17" cy="19.3" r="1.4"/>',
+  truck: '<path d="M2.5 6h11v10h-11zM13.5 9.5h4.2l3.8 3.7V16h-8"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+  calculator: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 11.5h.1M12 11.5h.1M15.5 11.5h.1M8.5 14.5h.1M12 14.5h.1M15.5 14.5h.1M8.5 17.5h.1M12 17.5h.1M15.5 17.5h.1"/>',
+  zoom: '<circle cx="10.7" cy="10.7" r="6.3"/><path d="m15.2 15.2 4.5 4.5M10.7 8v5.4M8 10.7h5.4"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>',
   hex: '<path d="m12 2.5 8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5L12 2.5Z"/>'
 };
 

@@ -12,6 +12,7 @@
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[char]);
   const shapes = {
+    cart: '<path d="M3 4h2.4l2.2 11h10.6l2-8H6.2"/><circle cx="9.5" cy="19.3" r="1.4"/><circle cx="17" cy="19.3" r="1.4"/>',
     arrow: '<path d="M3 12h17m-6-6 6 6-6 6"/>', plus: '<path d="M12 5v14M5 12h14"/>',
     minus: '<path d="M5 12h14"/>', bag: '<path d="M4.6 8.5h14.8l1.1 12H3.5l1.1-12ZM8.5 10V6a3.5 3.5 0 1 1 7 0v4"/>',
     close: '<path d="m6 6 12 12M18 6 6 18"/>', check: '<path d="m5 12 4 4L19 6"/>',
@@ -387,9 +388,15 @@
       const v = chosenVariant();
       get('[data-pdp-price]').innerHTML = formatPrice(v);
       const button = get('[data-buy-submit]', buy);
-      button.innerHTML = v.available ? `Add to bag ${icon('bag')}` : 'Sold out';
+      button.innerHTML = v.available ? `${icon('cart')}Add to cart` : 'Sold out';
       button.disabled = stickyButton.disabled = !v.available;
-      stickyButton.textContent = v.available ? 'Add to bag' : 'Sold out';
+      stickyButton.textContent = v.available ? 'Add to cart' : 'Sold out';
+      const size = buy.elements.variant.value;
+      const [, packs, net] = size.match(/^(?:(\d+)x)?(\d+)g$/) || [];
+      const unit = get('[data-pdp-unit]', buy);
+      if (unit) unit.textContent = net ? `${money(v.price / ((Number(packs) || 1) * Number(net)) * 100)} per 100g` : '';
+      const stickySize = get('[data-sticky-size]');
+      if (stickySize) stickySize.textContent = buy.elements.variant.value && get('input[name="variant"]:checked + span', buy).textContent;
       stickyPrice.textContent = money(v.price);
       all('[data-size-column]').forEach(cell => cell.classList.toggle('ast-table-active', cell.dataset.sizeColumn === (v.baseId || v.id)));
       const note = get('[data-pdp-note]', buy);
@@ -443,8 +450,7 @@
       button.addEventListener('click', () => {
         primary.src = button.dataset.image;
         primary.alt = button.dataset.alt;
-        get('[data-gallery-caption]', gallery).textContent = button.dataset.alt;
-        primary.toggleAttribute('data-main-photo', button === get('[data-image]', gallery));
+        primary.classList.toggle('is-cover', Boolean(button.dataset.cover));
         all('[data-image]', gallery).forEach(thumb => thumb.setAttribute('aria-pressed', String(thumb === button)));
       });
     });
@@ -530,6 +536,7 @@
     get('[data-tile-price]', tile).textContent = money(Number(pill.dataset.price));
     get('[data-add]', tile).dataset.variant = pill.dataset.tileVariant;
     const save = get('[data-tile-save]', tile);
+    if (!save) return;
     const compare = Number(pill.dataset.compare), price = Number(pill.dataset.price);
     save.hidden = !(compare > price);
     if (compare > price) save.textContent = `Save ${money(compare - price)}`;
@@ -794,3 +801,82 @@ document.addEventListener('change', event => {
 });
 
 (() => { const h = document.querySelector('.ast-header'); if (!h) return; const on = () => h.classList.toggle('is-scrolled', scrollY > 8); addEventListener('scroll', on, { passive: true }); on(); })();
+
+// Home page: category tabs filter the product shelf in place.
+(() => {
+  const tabs = [...document.querySelectorAll('[data-shelf]')];
+  const show = tab => {
+    tabs.forEach(other => {
+      const on = other === tab;
+      other.setAttribute('aria-selected', String(on));
+      other.tabIndex = on ? 0 : -1;
+      document.getElementById(`shelf-${other.dataset.shelf}`).hidden = !on;
+      document.querySelector(`[data-shelf-link="${other.dataset.shelf}"]`).hidden = !on;
+    });
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => show(tab));
+    tab.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+      const next = tabs[(i + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      show(next); next.focus();
+    });
+  });
+})();
+
+// Home page bundles: choose a goal, then a set size.
+(() => {
+  const tabs = [...document.querySelectorAll('[data-kit-tab]')];
+  const show = tab => tabs.forEach(other => {
+    const on = other === tab;
+    other.setAttribute('aria-selected', String(on));
+    other.tabIndex = on ? 0 : -1;
+    document.getElementById(other.dataset.kitTab).hidden = !on;
+  });
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => show(tab));
+    tab.addEventListener('keydown', event => {
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      const next = tabs[(i + step + tabs.length) % tabs.length];
+      show(next); next.focus();
+    });
+  });
+  document.querySelectorAll('[data-kit]').forEach(kit => {
+    const sizes = [...kit.querySelectorAll('[data-kit-size]')];
+    sizes.forEach((button, index) => button.addEventListener('click', () => {
+      sizes.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+      kit.querySelectorAll('[data-kit-amounts]').forEach(cell => { cell.textContent = cell.dataset.kitAmounts.split('|')[index]; });
+      kit.querySelector('[data-kit-price]').textContent = button.dataset.price;
+      const compare = kit.querySelector('[data-kit-compare]');
+      if (compare) {
+        compare.textContent = button.dataset.compare;
+        kit.querySelector('[data-kit-save]').textContent = button.dataset.save;
+      }
+      kit.querySelector('[data-add]').dataset.variant = button.dataset.kitSize;
+    }));
+  });
+})();
+
+// Settings: hexagon or round corners, remembered on this device.
+(() => {
+  const toggle = document.querySelector('[data-corners]');
+  if (!toggle) return;
+  toggle.checked = document.documentElement.classList.contains('ast-round');
+  toggle.addEventListener('change', () => {
+    document.documentElement.classList.toggle('ast-round', toggle.checked);
+    try { localStorage.setItem('ast-corners', toggle.checked ? 'round' : 'hexagon'); } catch {}
+  });
+})();
+
+// Settings: home hero version, remembered on this device.
+(() => {
+  const toggle = document.querySelector('[data-hero-version]');
+  if (!toggle) return;
+  toggle.checked = document.documentElement.classList.contains('ast-hero-v2');
+  toggle.addEventListener('change', () => {
+    document.documentElement.classList.toggle('ast-hero-v2', toggle.checked);
+    try { localStorage.setItem('ast-hero', toggle.checked ? 'v2' : 'v1'); } catch {}
+  });
+})();

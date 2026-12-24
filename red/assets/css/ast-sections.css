@@ -1,3 +1,39 @@
+/* Product card, shared by the home shelf, collections and related products. */
+.ast-card { display: flex; flex-direction: column; min-width: 0; }
+.ast-card__photo { display: block; aspect-ratio: 1; overflow: hidden; border-radius: var(--ast-r-lg); background: var(--ast-white); border: 1px solid color-mix(in srgb, var(--ast-warm) 34%, #fff); }
+.ast-card__photo.is-cover { border: 0; }
+.ast-card__photo img { width: 100%; height: 100%; object-fit: contain; padding: 8%; transition: transform .4s ease; }
+.ast-card__photo.is-cover img { object-fit: cover; padding: 0; }
+.ast-card__photo:hover img { transform: scale(1.04); }
+.ast-card h3 { margin: 6px 0 0; font-size: clamp(1.02rem, 1.3vw, 1.25rem); letter-spacing: -.03em; }
+.ast-card__hook { margin: 6px 0 0; font-size: .84rem; line-height: 1.5; color: var(--ast-muted); }
+.ast-card__buy { margin-top: auto; padding-top: 14px; }
+.ast-card__sizes { display: flex; flex-wrap: wrap; align-items: center; }
+.ast-card__sizes button { min-height: 32px; padding: 4px 0; border: 0; background: none; font: 500 .8rem var(--ast-text); color: var(--ast-muted); cursor: pointer; }
+.ast-card__sizes button:not(:last-child)::after { content: "·"; display: inline-block; padding: 0 8px; color: var(--ast-grey); font-weight: 400; }
+.ast-card__sizes button:hover { color: var(--ast-red); }
+.ast-card__sizes button[aria-pressed="true"] { color: var(--ast-red); font-weight: 700; }
+.ast-card__sizes button:disabled { opacity: .4; text-decoration: line-through; cursor: not-allowed; }
+.ast-card__size { display: flex; align-items: center; min-height: 32px; margin: 0; font-size: .8rem; color: var(--ast-muted); }
+.ast-card__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+.ast-card__price { margin: 0; font-size: .76rem; color: var(--ast-muted); white-space: nowrap; }
+.ast-card__price strong { font-size: 1.08rem; font-weight: 700; color: var(--ast-dark); }
+.ast-button.ast-card__add { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 18px; border: 1px solid var(--ast-red); background: var(--ast-white); color: var(--ast-red); font-size: .84rem; white-space: nowrap; }
+.ast-button.ast-card__add:hover { background: var(--ast-red); color: var(--ast-white); }
+.ast-card__add .ast-icon { width: 17px; height: 17px; }
+/* Ratings. */
+.ast-card__rating { display: inline-flex; flex-wrap: wrap; align-items: center; align-self: flex-start; gap: 3px 7px; margin-top: 14px; font-size: .75rem; color: var(--ast-muted); }
+.ast-card__rating span { display: inline-flex; gap: 1px; }
+.ast-card__rating svg { width: 14px; height: 14px; fill: var(--ast-red); }
+.ast-card[hidden] { display: none; }
+@media (max-width: 480px) {
+  .ast-card__hook { display: none; }
+  .ast-card__sizes button { font-size: .72rem; }
+  .ast-card__sizes button:not(:last-child)::after { padding: 0 3px; }
+  .ast-card__price strong { font-size: .96rem; }
+  .ast-button.ast-card__add { gap: 5px; min-height: 40px; padding: 0 10px; font-size: .76rem; }
+}
+
 /* Reusable homepage sections (before/after slider, proof wall). Loaded on every page so a section can move between pages. */
 /* Before & after */
 .ast-results { background: var(--ast-white); }
@@ -113,3 +149,30 @@
 }
 button[data-proof-open] { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; border-radius: var(--ast-r-lg); background: var(--ast-soft); line-height: 0; }
 button[data-proof-open] .ast-proof__cap { line-height: 1.25; }
+
+/* Round corners (switched on from Settings). Boxes get softer corners; controls become pills. */
+html.ast-round { --ast-r-sm: 12px; --ast-r: 16px; --ast-r-lg: 26px; }
+html.ast-round :is(.ast-button, .ast-quantity, .ast-chip span, .ast-chip-button, .ast-active__chip, .ast-filter-toggle, .ast-info-button, .ast-icon-button, .ast-cart-count, .ast-cart-added, .ast-cart-rec-add, .ast-upsell__add, .ast-upsell__size select, .ast-search-chips button, .ast-search-product button, .ast-inline-field, .ast-inline-field input, .ast-inline-field button, .ast-sort select, .ast-stockist-filter select, .ast-contact-form input, .ast-contact-form select, .ast-tile-sizes button, .ast-tile-buy button, .ast-tile-buy a, .ast-tile-save, .ast-tile-tags li, .ast-proof-strip__arrows button, .ast-proof-dialog__nav button, .ast-results__list button, .ast-ba__tag, .ast-pd-calcbtn, .ast-pd-ask__button, .ast-pd-drawer__nav button, .ast-pd-field input, .ast-pd-freq select, .ast-pd-pairs select, .ast-pd-pet select, .ast-pd-ingredients button, .ast-pd-pairs__add, .ast-pd-reviews__nav > button[data-review-step], .ast-pd-sizes span, .ast-card__sizes button, .ast-kit__sizes button, .ast-kits__goals button) { border-radius: 999px !important; }
+
+/* Settings page */
+.ast-settings { max-width: 760px; margin-bottom: var(--ast-section); }
+.ast-settings__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; margin-top: 32px; padding-block: 24px; border-block: 1px solid color-mix(in srgb, var(--ast-warm) 34%, #fff); }
+.ast-settings__row h2 { font-size: 1.25rem; }
+.ast-settings__row p { margin: 4px 0 0; font-size: .86rem; color: var(--ast-muted); }
+.ast-corners { position: relative; display: inline-flex; align-items: center; gap: 14px; font-size: .88rem; font-weight: 600; cursor: pointer; }
+.ast-corners span { display: inline-flex; align-items: center; gap: 8px; }
+.ast-corners svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.ast-corners input { position: absolute; opacity: 0; pointer-events: none; }
+.ast-corners i { position: relative; width: 52px; height: 30px; border-radius: 99px; background: var(--ast-dark); }
+.ast-corners i::after { content: ""; position: absolute; top: 4px; left: 4px; width: 22px; height: 22px; border-radius: 50%; background: var(--ast-white); transition: transform var(--ast-motion); }
+.ast-corners input:checked + i::after { transform: translateX(22px); }
+.ast-corners input:focus-visible + i { outline: 2px solid var(--ast-blue); outline-offset: 3px; }
+.ast-settings__sample { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 28px; align-items: center; margin-top: 32px; }
+.ast-settings__sample img { display: block; width: 100%; border-radius: var(--ast-r-lg); }
+.ast-settings__sample > div { display: grid; gap: 14px; justify-items: start; }
+.ast-settings__sample .ast-card__sizes { display: flex; gap: 6px; }
+.ast-settings__sample .ast-card__sizes button { min-height: 32px; padding: 4px 14px; border: 1px solid color-mix(in srgb, var(--ast-warm) 55%, #fff); border-radius: var(--ast-r-sm); background: none; font: 500 .8rem var(--ast-text); color: var(--ast-muted); }
+.ast-settings__sample .ast-card__sizes button[aria-pressed="true"] { border-color: var(--ast-dark); color: var(--ast-dark); }
+.ast-settings__sample .ast-button { gap: 10px; }
+@media (max-width: 520px) { .ast-settings__sample { grid-template-columns: minmax(0, 1fr); } }
+.ast-settings__row p a { color: var(--ast-ink); text-decoration: underline; text-underline-offset: 3px; }

@@ -38,7 +38,7 @@ function header(root) {
         <a href="${root}pages/blogs.html">Blogs</a>
         <details class="ast-mega" name="store-menu" data-mega><summary>Learn ${icon('down')}</summary>
           <div class="ast-mega__panel"><div class="ast-wrap ast-mega__grid ast-mega__learn">
-            <div><p class="ast-eyebrow">Care & feeding</p>${pageLink(root, 'Results', 'results')}${pageLink(root, 'Recipes', 'recipes')}${pageLink(root, 'Feeding guides', 'feeding-guides')}${pageLink(root, 'Section testing', 'section-testing')}${pageLink(root, 'Our standards', 'standards')}${pageLink(root, 'Subscribe & save', 'subscribe')}</div>
+            <div><p class="ast-eyebrow">Care & feeding</p>${pageLink(root, 'Results', 'results')}${pageLink(root, 'Recipes', 'recipes')}${pageLink(root, 'Feeding guides', 'feeding-guides')}${pageLink(root, 'Section testing', 'section-testing')}<a href="${root}products/augustines-superboost-v2.html">Product page V2</a>${pageLink(root, 'Settings', 'settings')}${pageLink(root, 'Our standards', 'standards')}${pageLink(root, 'Subscribe & save', 'subscribe')}</div>
             <div><p class="ast-eyebrow">Ask Augustine</p>${pageLink(root, 'FAQs', 'faq')}${pageLink(root, 'Contact', 'contact')}${pageLink(root, 'Stockists', 'stockists')}</div>
             <a class="ast-learn-feature" href="${root}blogs/everyday-bowl.html">${picture(root,'everyday-bowl.jpg','')}<span>A closer look at the everyday bowl ${icon('arrow')}</span></a>
           </div></div>
@@ -87,7 +87,7 @@ function overlays(root) {
       <div class="ast-mobile-needs">${concernLinks.map(item => collectionLink(root, item)).join('')}</div>
       <a class="ast-mobile-pick" href="${root}products/augustines-superboost.html"><img src="${root}assets/media/boost-front.webp" alt="" width="64" height="64"><span><small>Best seller</small>Augustine’s SuperBoost<em>From $44.95</em></span>${icon('arrow')}</a>
       <p class="ast-eyebrow">Learn</p>
-      ${pageLink(root, 'Our story', 'about')}${pageLink(root, 'Our standards', 'standards')}${pageLink(root, 'Subscribe & save', 'subscribe')}${pageLink(root, 'Feeding guides', 'feeding-guides')}${pageLink(root, 'Blogs', 'blogs')}${pageLink(root, 'Results', 'results')}${pageLink(root, 'Recipes', 'recipes')}${pageLink(root, 'FAQs', 'faq')}${pageLink(root, 'Stockists', 'stockists')}${pageLink(root, 'Contact', 'contact')}
+      ${pageLink(root, 'Our story', 'about')}${pageLink(root, 'Our standards', 'standards')}${pageLink(root, 'Subscribe & save', 'subscribe')}${pageLink(root, 'Feeding guides', 'feeding-guides')}${pageLink(root, 'Blogs', 'blogs')}${pageLink(root, 'Results', 'results')}${pageLink(root, 'Recipes', 'recipes')}${pageLink(root, 'FAQs', 'faq')}${pageLink(root, 'Stockists', 'stockists')}${pageLink(root, 'Contact', 'contact')}<a href="${root}products/augustines-superboost-v2.html">Product page V2</a>${pageLink(root, 'Settings', 'settings')}
     </nav>
     <div class="ast-mobile-menu__foot">
       <ul><li>${icon('box')}Free AU shipping over $199</li><li>${icon('hex')}Certified organic</li></ul>
@@ -105,20 +105,23 @@ function overlays(root) {
 
 export function layout({ root, title, description, body, kind = '' }) {
   return `<!doctype html>
-<html lang="en-AU">
+<html lang="en-AU" class="ast-round ast-hero-v2">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escape(description)}">
   <meta name="theme-color" content="#ffffff">
+  <script>try { if (localStorage.getItem('ast-corners') === 'hexagon') document.documentElement.classList.remove('ast-round'); if (localStorage.getItem('ast-hero') === 'v1') document.documentElement.classList.remove('ast-hero-v2'); } catch {}</script>
   <title>${escape(title === 'Home' ? 'Augustine Approved | Wholefood care for dogs' : `${title} | Augustine Approved`)}</title>
   <link rel="icon" href="${root}assets/media/favicon-hexagon.png" type="image/png">
   <link rel="stylesheet" href="${root}assets/css/ast-root.css">
   <link rel="stylesheet" href="${root}assets/css/ast-layout.css">
   <link rel="stylesheet" href="${root}assets/css/ast-${kind === 'home' ? 'home' : 'pages'}.css">
   <link rel="stylesheet" href="${root}assets/css/ast-sections.css">
+  ${kind === 'product' ? `<link rel="stylesheet" href="${root}assets/css/ast-product.css">` : ''}
   <script defer src="${root}assets/js/ast-store-data.js"></script>
   <script defer src="${root}assets/js/ast-store.js"></script>
+  ${kind === 'product' ? `<script defer src="${root}assets/js/ast-product.js"></script>` : ''}
 </head>
 <body data-root="${root}" class="ast-page-${kind}">
   <a class="ast-skip" href="#main">Skip to content</a>
@@ -126,7 +129,6 @@ export function layout({ root, title, description, body, kind = '' }) {
   <main id="main" tabindex="-1">${body}</main>
   ${footer(root)}
   ${overlays(root)}
-  <a class="ast-float-call" href="${consultUrl}">${icon('account')}Book a free call</a>
   <div class="ast-sr-only" role="status" data-announcer></div>
 </body>
 </html>`;

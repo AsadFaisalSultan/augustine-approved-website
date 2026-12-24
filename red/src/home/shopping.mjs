@@ -1,12 +1,5 @@
 import { action, icon, link, picture } from '../components/ui.mjs';
-import { productTile } from '../components/product-tile.mjs';
 
-export function bestsellers(root, products) {
-  return `<section class="ast-section ast-wrap" aria-labelledby="bestsellers">
-    <div class="ast-section__head"><div><p class="ast-eyebrow">Wholefood supplements & skincare</p><h2 id="bestsellers">The daily essentials.</h2></div>${link('Shop all products', root + 'collections/all.html')}</div>
-    <div class="ast-product-grid">${products.filter(p => p.featured).map(product => productTile(root, product)).join('')}</div>
-  </section>`;
-}
 export function needs(root) {
   const needs = [
     ['Everyday wellness', 'Wholefood foundations for the daily bowl.', 'everyday'],

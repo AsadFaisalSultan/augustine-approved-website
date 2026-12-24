@@ -1,36 +1,36 @@
 import { escape, icon, media, money } from './ui.mjs';
 
-const concernLabels = { 'skin-coat': 'Skin & coat', mobility: 'Joints', digestion: 'Gut', everyday: 'Everyday' };
-const sizeShort = label => label.replace(/ pouch/, '').replace(/^2 × /, '2× ');
+// Square lifestyle photos (assets/media/tile-<slug>.jpg). Products without one keep their pack shot.
+const lifestyle = ['augustines-superboost', 'faiths-cleanse-detox', 'little-universe', 'augustines-superbalm', 'augustines-superbath', 'superheal', 'f-off', 'raw-coconut-oil', 'the-exchange', 'wakame-powder', 'turmeric-powder', 'lecithin-powder'];
 
-export function productTile(root, product) {
-  const { name, slug, image, hook, variants, category, tone, packshot, audience, groups, certifications, format, subscribe } = product;
-  const href = `${root}products/${slug}.html`;
-  const options = variants.filter(v => v.available);
-  const first = options[0] || variants[0];
-  const from = Math.min(...(options.length ? options : variants).map(v => v.price));
-  const saving = first.compare && first.compare > first.price ? first.compare - first.price : 0;
-  const concerns = groups.filter(g => concernLabels[g]).slice(0, 3);
-  const photoClass = packshot === 'blend' ? 'ast-tile-photo--blend' : image.endsWith('webp') ? 'ast-packshot' : '';
-  const organic = /organic/i.test(certifications || '');
-  const pills = variants.length > 1
-    ? `<div class="ast-tile-sizes" role="group" aria-label="Choose a size for ${escape(name)}">${variants.slice(0, 5).map((v, i) =>
-      `<button type="button" data-tile-variant="${v.id}" data-price="${v.price}" data-compare="${v.compare || ''}" aria-pressed="${v === first}"${v.available ? '' : ' disabled'}>${escape(sizeShort(v.label))}</button>`).join('')}</div>`
-    : `<p class="ast-tile-size">${escape(first.label)}</p>`;
-  return `<article class="ast-product-tile" style="--tile-tone:${tone}" data-product="${slug}" data-price="${from}" data-available="${!!options.length}" data-name="${escape(name)}" data-audience="${audience}" data-groups="${groups.join(' ')}" data-format="${format}">
-    <a class="ast-tile-photo ${photoClass}" href="${href}" aria-label="View ${escape(name)}" tabindex="-1">
-      <span class="ast-tile-label">${escape(category)}</span>
-      ${saving ? `<span class="ast-tile-save" data-tile-save>Save ${money(saving)}</span>` : '<span class="ast-tile-save" data-tile-save hidden></span>'}
-      <img src="${media(root, image)}" alt="" loading="lazy" decoding="async">
-    </a>
-    <div class="ast-tile-info">
-      <p class="ast-tile-kicker">${escape(product.label)}</p>
-      <h3><a href="${href}">${escape(name)}</a></h3>
-      <p class="ast-tile-hook">${escape(hook)}</p>
-      <ul class="ast-tile-tags">${organic ? '<li class="ast-tile-tags__cert">Certified organic</li>' : ''}${audience === 'people' ? '<li>For people</li>' : concerns.map(c => `<li>${concernLabels[c]}</li>`).join('')}${subscribe ? '<li class="ast-tile-tags__sub">Subscribe &amp; save</li>' : ''}</ul>
+// Placeholder ratings until the review app is connected.
+const reviews = { 'augustines-superboost': 349, 'faiths-cleanse-detox': 113, 'little-universe': 42, 'augustines-superbalm': 67 };
+const stars = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9Z"/></svg>'.repeat(5);
+const reviewCount = slug => reviews[slug] ?? 8 + [...slug].reduce((n, c) => n + c.charCodeAt(0), 0) % 40;
+
+const size = label => label.replace(/ pouch/, '').replace(' × ', '×').replace(/(\d) (g|ml)\b/g, '$1$2');
+
+export function productTile(root, p) {
+  const prices = (p.variants.filter(v => v.available).length ? p.variants.filter(v => v.available) : p.variants).map(v => v.price);
+  const href = `${root}products/${p.slug}.html`;
+  const first = p.variants.find(v => v.available) || p.variants[0];
+  const scene = lifestyle.includes(p.slug);
+  const cover = scene || p.packshot === 'cover';
+  return `<article class="ast-card" data-product="${p.slug}" data-price="${Math.min(...prices)}" data-available="${p.variants.some(v => v.available)}" data-name="${escape(p.name)}" data-audience="${p.audience}" data-groups="${p.groups.join(' ')}" data-format="${p.format}">
+    <a class="ast-card__photo${cover ? ' is-cover' : ''}" href="${href}" tabindex="-1" aria-hidden="true"><img src="${media(root, scene ? `tile-${p.slug}.jpg` : p.image)}" alt="" loading="lazy" decoding="async"></a>
+    <a class="ast-card__rating" href="${href}${p.slug === 'augustines-superboost' ? '#reviews' : ''}" aria-label="Rated 5 out of 5 from ${reviewCount(p.slug)} reviews"><span>${stars}</span>${reviewCount(p.slug)} reviews</a>
+    <h3><a href="${href}">${escape(p.name)}</a></h3>
+    <p class="ast-card__hook">${escape(p.hook)}</p>
+    <div class="ast-card__buy">
+      ${p.variants.length > 1
+        ? `<div class="ast-card__sizes" role="group" aria-label="Choose a size for ${escape(p.name)}">${p.variants.map(v => `<button type="button" data-tile-variant="${v.id}" data-price="${v.price}" data-compare="${v.compare || ''}" aria-pressed="${v === first}"${v.available ? '' : ' disabled'}>${escape(size(v.label))}</button>`).join('')}</div>`
+        : `<p class="ast-card__size">${escape(size(first.label))}</p>`}
+      <div class="ast-card__row">
+        <p class="ast-card__price" aria-live="polite"><strong data-tile-price>${money(first.price)}</strong></p>
+        ${first.available
+          ? `<button type="button" class="ast-button ast-card__add" data-add="${p.slug}" data-variant="${first.id}" aria-label="Add ${escape(p.name)} to cart">${icon('cart')}Add</button>`
+          : `<a class="ast-button ast-card__add" href="${href}">Sold out</a>`}
+      </div>
     </div>
-    ${pills}
-    <div class="ast-tile-buy"><div><strong data-tile-price>${money(first.price)}</strong>${first.compare && variants.length === 1 ? `<small><del>${money(first.compare)}</del></small>` : ''}</div>
-      ${options.length ? `<button type="button" data-add="${slug}" data-variant="${first.id}" aria-label="Add ${escape(name)} to bag">Add ${icon('plus')}</button>` : `<a href="${href}">Sold out ${icon('arrow')}</a>`}
-    </div></article>`;
+  </article>`;
 }
