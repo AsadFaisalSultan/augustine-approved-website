@@ -843,6 +843,13 @@ document.addEventListener('change', event => {
       show(next); next.focus();
     });
   });
+  document.querySelectorAll('[data-kit-jump]').forEach(button => button.addEventListener('click', () => {
+    const tab = document.querySelector(`[data-kit-tab="${button.dataset.kitJump}"]`);
+    if (!tab) return;
+    tab.click();
+    document.getElementById('builder').scrollIntoView();
+    tab.focus({ preventScroll: true });
+  }));
   document.querySelectorAll('[data-kit]').forEach(kit => {
     const sizes = [...kit.querySelectorAll('[data-kit-size]')];
     sizes.forEach((button, index) => button.addEventListener('click', () => {

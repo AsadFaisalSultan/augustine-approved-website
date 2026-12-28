@@ -316,3 +316,8 @@
 .ast-upsell__add:hover { background: var(--ast-ink); }
 .ast-upsell__add .ast-icon { width: 15px; height: 15px; }
 .ast-upsell__done { display: flex; width: 100%; justify-content: center; margin-top: 0; }
+
+/* Five menu items: keep each on one line beside the centred logo. */
+.ast-main-nav > a, .ast-main-nav .ast-mega > summary { white-space: nowrap; }
+@media (min-width: 801px) and (max-width: 1149px) { .ast-main-nav { gap: 13px; font-size: .8rem; } .ast-header__inner { padding-inline: 22px; } }
+@media (min-width: 801px) and (max-width: 959px) { .ast-main-nav { gap: 9px; font-size: .73rem; } .ast-header__inner { padding-inline: 14px; } }

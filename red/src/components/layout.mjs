@@ -34,13 +34,14 @@ function header(root) {
             <a class="ast-menu-pick ast-menu-pick--photo" href="${root}products/healthy-skin-bundle.html">${picture(root, 'skin-bundle.jpg', '')}<span><small>Supplements & skincare</small>Healthy Skin Bundle</span>${icon('arrow')}</a>
           </div></div>
         </details>
+        <a href="${root}pages/build-a-bundle.html">Build a bundle</a>
         <a href="${root}pages/about.html">Our story</a>
         <a class="ast-nav-v2" href="${root}pages/results.html">Results</a>
         <a class="ast-nav-v2" href="${root}pages/recipes.html">Recipes</a>
         <a href="${root}pages/blogs.html">Blogs</a>
         <details class="ast-mega" name="store-menu" data-mega><summary>Learn ${icon('down')}</summary>
           <div class="ast-mega__panel"><div class="ast-wrap ast-mega__grid ast-mega__learn">
-            <div><p class="ast-eyebrow">Care & feeding</p>${pageLink(root, 'Results', 'results')}${pageLink(root, 'Recipes', 'recipes')}${pageLink(root, 'Feeding guides', 'feeding-guides')}${pageLink(root, 'Section testing', 'section-testing')}<a href="${root}products/augustines-superboost-v2.html">Product page V2</a>${pageLink(root, 'Settings', 'settings')}${pageLink(root, 'Our standards', 'standards')}${pageLink(root, 'Subscribe & save', 'subscribe')}</div>
+            <div><p class="ast-eyebrow">Care & feeding</p>${pageLink(root, 'Results', 'results')}${pageLink(root, 'Recipes', 'recipes')}${pageLink(root, 'Feeding guides', 'feeding-guides')}${pageLink(root, 'Section testing', 'section-testing')}<a href="${root}products/augustines-superboost-v1.html">Product page V1</a>${pageLink(root, 'Settings', 'settings')}${pageLink(root, 'Our standards', 'standards')}${pageLink(root, 'Subscribe & save', 'subscribe')}</div>
             <div><p class="ast-eyebrow">Ask Augustine</p>${pageLink(root, 'FAQs', 'faq')}${pageLink(root, 'Contact', 'contact')}${pageLink(root, 'Stockists', 'stockists')}</div>
             <a class="ast-learn-feature" href="${root}blogs/everyday-bowl.html">${picture(root,'everyday-bowl.jpg','')}<span>A closer look at the everyday bowl ${icon('arrow')}</span></a>
           </div></div>
@@ -83,11 +84,12 @@ function overlays(root) {
           `<a href="${root}collections/${slug}.html"><img src="${root}assets/media/${photo}" alt="" width="300" height="260"><span>${name}${icon('arrow')}</span></a>`).join('')}
       </div>
       <a class="ast-mobile-all" href="${root}collections/all.html">Shop the full range ${icon('arrow')}</a>
+      <a class="ast-mobile-all" href="${root}pages/build-a-bundle.html">Build a bundle ${icon('arrow')}</a>
       <p class="ast-eyebrow">Shop by need</p>
       <div class="ast-mobile-needs">${concernLinks.map(item => collectionLink(root, item)).join('')}</div>
       <a class="ast-mobile-pick" href="${root}products/augustines-superboost.html"><img src="${root}assets/media/boost-front.webp" alt="" width="64" height="64"><span><small>Best seller</small>Augustine’s SuperBoost<em>From $44.95</em></span>${icon('arrow')}</a>
       <p class="ast-eyebrow">Learn</p>
-      ${pageLink(root, 'Our story', 'about')}${pageLink(root, 'Our standards', 'standards')}${pageLink(root, 'Subscribe & save', 'subscribe')}${pageLink(root, 'Feeding guides', 'feeding-guides')}${pageLink(root, 'Blogs', 'blogs')}${pageLink(root, 'Results', 'results')}${pageLink(root, 'Recipes', 'recipes')}${pageLink(root, 'FAQs', 'faq')}${pageLink(root, 'Stockists', 'stockists')}${pageLink(root, 'Contact', 'contact')}<a href="${root}products/augustines-superboost-v2.html">Product page V2</a>${pageLink(root, 'Settings', 'settings')}
+      ${pageLink(root, 'Our story', 'about')}${pageLink(root, 'Our standards', 'standards')}${pageLink(root, 'Subscribe & save', 'subscribe')}${pageLink(root, 'Feeding guides', 'feeding-guides')}${pageLink(root, 'Blogs', 'blogs')}${pageLink(root, 'Results', 'results')}${pageLink(root, 'Recipes', 'recipes')}${pageLink(root, 'FAQs', 'faq')}${pageLink(root, 'Stockists', 'stockists')}${pageLink(root, 'Contact', 'contact')}<a href="${root}products/augustines-superboost-v1.html">Product page V1</a>${pageLink(root, 'Settings', 'settings')}
     </nav>
     <div class="ast-mobile-menu__foot">
       <ul><li>${icon('box')}Free AU shipping over $199</li><li>${icon('hex')}Certified organic</li></ul>

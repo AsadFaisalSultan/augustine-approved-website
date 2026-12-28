@@ -23,10 +23,15 @@ const solid = slug => `<svg width="20" height="20" viewBox="0 0 24 24" fill="cur
 
 const tidy = text => String(text).replace(/(\d) (g|ml)\b/g, '$1$2');
 
-export function bundles(root, products) {
+export function bundleSets(products) {
+  const by = new Map(products.map(p => [p.slug, p]));
+  return picks.map(([slug, goal, photo]) => ({ ...by.get(slug), goal, photo: cdn + photo }));
+}
+
+export function bundles(root, products, { page = false } = {}) {
   const by = new Map(products.map(p => [p.slug, p]));
   const byName = new Map(products.filter(p => p.audience !== 'people').map(p => [p.name, p]));
-  const sets = picks.map(([slug, goal, photo]) => ({ ...by.get(slug), goal, photo: cdn + photo }));
+  const sets = bundleSets(products);
 
   const panel = (p, i) => {
     const first = p.variants[0];
@@ -46,8 +51,8 @@ export function bundles(root, products) {
     </div>`;
   };
 
-  return `<section class="ast-section ast-wrap ast-kits" aria-labelledby="kits-title">
-    <div class="ast-kits__head"><h2 id="kits-title">Start with a bundle.</h2><p>Choose what you’d like to support, then the set size.</p></div>
+  return `<section class="ast-section ast-wrap ast-kits${page ? ' ast-kits--page' : ''}" id="builder" aria-label="Bundle builder">
+    ${page ? '' : '<div class="ast-kits__head"><h2>Start with a bundle.</h2><p>Choose what you’d like to support, then the set size.</p></div>'}
     <div class="ast-kits__goals" role="tablist" aria-label="What would you like to support?">${sets.map((p, i) => `<button type="button" role="tab" id="kit-tab-${p.slug}" aria-controls="kit-${p.slug}" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}" data-kit-tab="kit-${p.slug}">${solid(p.slug)}<span>${escape(p.goal)}</span></button>`).join('')}</div>
     ${sets.map(panel).join('')}
   </section>`;
